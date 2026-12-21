@@ -12,14 +12,15 @@ const createNoteWithEmbedding = async ({ title, content }) => {
 };
 
 export const createNoteService = async ({ category, title, content, summarizedNotes, userId }) => {
-	const embedding = await createNoteWithEmbedding({ title, content });
+	let embedding = await createNoteWithEmbedding({ title, content });
+	
 	return await Note.create({
 		category,
 		title,
 		content,
 		summarizedNotes,
 		userId,
-		embedding,
+		...(embedding ? { embedding } : {}),
 	});
 };
 
